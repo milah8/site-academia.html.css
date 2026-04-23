@@ -1,0 +1,162 @@
+/* --- Variáveis de Cores (Paleta Camila Fit) --- */
+:root {
+    --cor-ciano: #00b4d8;
+    --cor-laranja: #ff8c00;
+    --cor-fundo: #121212;
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #dddddd;
+}
+
+/* --- Reset e Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    /* Substitua pelo nome exato da imagem da parede se quiser usá-la no fundo */
+    background-image: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.8)), url('milafit.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navegação Profissional --- */
+.menu-navegacao {
+    background-color: rgba(18, 18, 18, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    border-bottom: 2px solid var(--cor-ciano);
+    box-shadow: 0 4px 10px rgba(0, 180, 216, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-style: italic;
+    color: var(--cor-texto);
+}
+
+.logo span {
+    color: var(--cor-ciano);
+}
+
+.menu-navegacao ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.menu-navegacao a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.menu-navegacao a:hover, .menu-navegacao a.active {
+    color: var(--cor-laranja);
+}
+
+/* --- Seção Principal (Hero) --- */
+.hero-section {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-style: italic;
+    text-transform: uppercase;
+    color: var(--cor-texto);
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.9);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+    line-height: 1.4;
+}
+
+/* --- Botões --- */
+.botoes-acao {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 15px 35px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-ciano {
+    background-color: var(--cor-ciano);
+    color: var(--cor-fundo);
+}
+
+.btn-ciano:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 180, 216, 0.4);
+    background-color: #fff;
+}
+
+.btn-laranja {
+    background-color: var(--cor-laranja);
+    color: var(--cor-fundo);
+}
+
+.btn-laranja:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4);
+    background-color: #fff;
+}
+
+/* --- Footer --- */
+.footer-alunos {
+    background-color: #000;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+/* Animação suave para o conteúdo principal */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

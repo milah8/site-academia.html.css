@@ -1,0 +1,154 @@
+/* --- Variáveis de Cores (Paleta Camila Fit) --- */
+:root {
+    --cor-ciano: #00b4d8;
+    --cor-laranja: #ff8c00;
+    --cor-fundo: #121212;
+    --cor-card: #1e1e1e;
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #dddddd;
+}
+
+/* --- Reset e Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    /* Mantém o fundo escuro com um gradiente suave para combinar com as outras telas */
+    background-image: radial-gradient(circle at top center, #1a2a3a 0%, var(--cor-fundo) 60%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navegação Profissional --- */
+.menu-navegacao {
+    background-color: rgba(18, 18, 18, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    border-bottom: 2px solid var(--cor-ciano);
+    box-shadow: 0 4px 10px rgba(0, 180, 216, 0.2);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-style: italic;
+    color: var(--cor-texto);
+}
+
+.logo span {
+    color: var(--cor-ciano);
+}
+
+.menu-navegacao ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.menu-navegacao a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.menu-navegacao a:hover, .menu-navegacao a.active {
+    color: var(--cor-laranja);
+}
+
+/* --- Layout da Seção de Contato --- */
+.container-contato {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.caixa-contato {
+    background-color: var(--cor-card);
+    padding: 50px;
+    border-radius: 15px;
+    border-top: 5px solid var(--cor-ciano); /* Detalhe colorido no topo do cartão */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.caixa-contato h2 {
+    color: var(--cor-laranja);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.caixa-contato p {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* --- Itens de Contato --- */
+.info-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item-contato {
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.item-contato:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-ciano); /* Efeito de brilho ao passar o mouse */
+}
+
+.item-contato h3 {
+    color: var(--cor-ciano);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.item-contato p {
+    color: var(--cor-texto);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+/* --- Footer --- */
+.footer-alunos {
+    background-color: #000;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+/* --- Animação Suave --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}

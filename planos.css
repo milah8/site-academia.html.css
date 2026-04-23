@@ -1,0 +1,241 @@
+/* --- Variáveis de Cores (Paleta Camila Fit) --- */
+:root {
+    --cor-ciano: #00b4d8;   /* Azul vibrante da parede */
+    --cor-laranja: #ff8c00; /* Laranja/Amarelo dos detalhes */
+    --cor-fundo: #121212;   /* Fundo super escuro */
+    --cor-card: #1e1e1e;    /* Fundo um pouco mais claro pros cards */
+    --cor-texto: #ffffff;   /* Texto principal */
+    --cor-texto-secundario: #aaaaaa;
+}
+
+/* --- Reset e Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    /* Removi a imagem de fundo para a paleta brilhar, 
+       mas adicionei um gradiente sutil no topo */
+    background-image: radial-gradient(circle at top center, #1a2a3a 0%, var(--cor-fundo) 60%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navegação Profissional --- */
+.menu-navegacao {
+    background-color: rgba(18, 18, 18, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    border-bottom: 2px solid var(--cor-ciano); /* Borda ciano */
+    box-shadow: 0 4px 10px rgba(0, 180, 216, 0.2); /* Sombra usando ciano */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-style: italic;
+    color: var(--cor-texto);
+}
+
+.logo span {
+    color: var(--cor-ciano); /* O "FIT" fica em ciano igual na parede */
+}
+
+.menu-navegacao ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.menu-navegacao a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.menu-navegacao a:hover, .menu-navegacao a.active {
+    color: var(--cor-laranja); /* O hover fica laranja */
+}
+
+/* --- Cabeçalho da Seção --- */
+.cabecalho-secao {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+
+.titulo-pagina {
+    font-size: 3rem;
+    text-transform: uppercase;
+    font-style: italic;
+    color: var(--cor-ciano);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.subtitulo {
+    color: var(--cor-texto-secundario);
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* --- Grid de Planos (Responsive) --- */
+.grid-planos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0 8% 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Cards de Planos --- */
+.card {
+    background-color: var(--cor-card);
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5); /* Aplicação de sombras [cite: 59] */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--cor-ciano); /* Borda brilha em ciano no hover */
+    box-shadow: 0 12px 25px rgba(0, 180, 216, 0.15);
+}
+
+.card.destaque {
+    border: 2px solid var(--cor-laranja); /* O plano Black ganha destaque laranja */
+    transform: scale(1.03);
+}
+
+.card.destaque:hover {
+    transform: scale(1.03) translateY(-10px);
+    box-shadow: 0 12px 25px rgba(255, 140, 0, 0.2);
+}
+
+.card-header {
+    height: 200px;
+    position: relative;
+    border-bottom: 3px solid var(--cor-ciano); /* Detalhe colorido abaixo da foto */
+}
+
+.card.destaque .card-header {
+    border-bottom: 3px solid var(--cor-laranja);
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8);
+    transition: 0.3s;
+}
+
+.card:hover .card-img {
+    filter: brightness(1);
+}
+
+.badge-destaque {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--cor-laranja);
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.card-info {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--cor-texto);
+    text-transform: uppercase;
+    font-style: italic;
+}
+
+.descricao {
+    color: var(--cor-texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    min-height: 70px; /* Alinha os preços mesmo se o texto for curto */
+}
+
+.preco {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-top: auto;
+    margin-bottom: 25px;
+    color: var(--cor-ciano);
+}
+
+.card.destaque .preco {
+    color: var(--cor-laranja);
+}
+
+.preco span {
+    font-size: 1rem;
+    color: var(--cor-texto-secundario);
+    font-weight: 400;
+}
+
+/* --- Botão CTA (Call to Action) --- */
+.btn-selecionar {
+    background-color: var(--cor-ciano);
+    color: var(--cor-fundo);
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.card.destaque .btn-selecionar {
+    background-color: var(--cor-laranja);
+}
+
+.btn-selecionar:hover {
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+}
+
+/* --- Footer --- */
+.footer-alunos {
+    margin-top: auto;
+    background-color: #000;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 0.85rem;
+}
